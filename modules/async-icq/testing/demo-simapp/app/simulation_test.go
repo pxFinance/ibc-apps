@@ -35,7 +35,7 @@ type SimApp interface {
 	LegacyAmino() *codec.LegacyAmino
 	BeginBlocker(ctx sdk.Context, req abci.RequestBeginBlock) abci.ResponseBeginBlock
 	EndBlocker(ctx sdk.Context, req abci.RequestEndBlock) abci.ResponseEndBlock
-	InitChainer(ctx sdk.Context, req abci.RequestInitChain) abci.ResponseInitChain
+	InitChainer(ctx sdk.Context, req abci.InitChainRequest) abci.InitChainResponse
 }
 
 var defaultConsensusParams = &abci.ConsensusParams{
