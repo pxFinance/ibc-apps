@@ -227,6 +227,7 @@ type App struct {
 	// keys to access the substores
 	keys    map[string]*storetypes.KVStoreKey
 	tkeys   map[string]*storetypes.TransientStoreKey
+	okeys   map[string]*storetypes.ObjectStoreKey
 	memKeys map[string]*storetypes.MemoryStoreKey
 
 	// keepers
@@ -319,6 +320,7 @@ func NewSimApp(
 	)
 
 	tkeys := storetypes.NewTransientStoreKeys(paramstypes.TStoreKey, banktypes.TStoreKey)
+	okeys := storetypes.NewObjectStoreKeys(banktypes.ObjectStoreKey)
 	memKeys := storetypes.NewMemoryStoreKeys(capabilitytypes.MemStoreKey)
 
 	// load state streaming if enabled
@@ -343,6 +345,7 @@ func NewSimApp(
 		invCheckPeriod:    invCheckPeriod,
 		keys:              keys,
 		tkeys:             tkeys,
+		okeys:             okeys,
 		memKeys:           memKeys,
 	}
 
@@ -371,6 +374,7 @@ func NewSimApp(
 		appCodec,
 		runtime.NewKVStoreService(keys[banktypes.StoreKey]),
 		runtime.NewTransientStoreService(tkeys[banktypes.TStoreKey]),
+		okeys[banktypes.ObjectStoreKey],
 		app.AccountKeeper,
 		app.ModuleAccountAddrs(),
 		authority,
@@ -853,6 +857,7 @@ func NewSimApp(
 
 	app.MountKVStores(app.keys)
 	app.MountTransientStores(tkeys)
+	app.MountObjectStores(okeys)
 	app.MountMemoryStores(memKeys)
 
 	// create the simulation manager and define the order of the modules for deterministic simulations
