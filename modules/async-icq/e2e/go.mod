@@ -1,6 +1,6 @@
 module github.com/cosmos/ibc-apps/modules/async-icq/e2e
 
-go 1.21
+go 1.23
 
 require (
 	cosmossdk.io/x/upgrade v0.1.0
