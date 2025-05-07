@@ -1,6 +1,6 @@
 module github.com/cosmos/ibc-apps/modules/async-icq/v8
 
-go 1.21
+go 1.23
 
 replace (
 	// cosmos keyring
