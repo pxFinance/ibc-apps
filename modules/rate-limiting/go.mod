@@ -1,6 +1,6 @@
 module github.com/cosmos/ibc-apps/modules/rate-limiting/v9
 
-go 1.23.6
+go 1.26.2
 
 require (
 	cosmossdk.io/api v0.7.6

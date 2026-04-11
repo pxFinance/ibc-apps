@@ -2,7 +2,7 @@
 # make local-image-icq
 # docker run --rm -it icq-host:local q
 
-FROM golang:1.23-alpine3.18 as builder
+FROM golang:1.26.2-alpine3.22 as builder
 
 RUN set -eux; apk add --no-cache git libusb-dev linux-headers gcc musl-dev make go;
 
@@ -17,7 +17,7 @@ COPY . .
 
 RUN make build
 
-FROM alpine:3.18
+FROM alpine:3.22
 
 COPY --from=builder /go/build/* /bin/simd
 

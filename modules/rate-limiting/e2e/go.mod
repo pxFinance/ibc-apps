@@ -1,8 +1,6 @@
 module github.com/cosmos/ibc-apps/modules/rate-limiting/e2e
 
-go 1.22.2
-
-toolchain go1.22.3
+go 1.26.2
 
 replace (
 	github.com/ChainSafe/go-schnorrkel => github.com/ChainSafe/go-schnorrkel v0.0.0-20200405005733-88cbf1b4c40d
