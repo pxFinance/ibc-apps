@@ -7,12 +7,12 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/strangelove-ventures/interchaintest/v4"
-	"github.com/strangelove-ventures/interchaintest/v4/chain/cosmos"
-	"github.com/strangelove-ventures/interchaintest/v4/chain/cosmos/wasm"
-	"github.com/strangelove-ventures/interchaintest/v4/ibc"
-	"github.com/strangelove-ventures/interchaintest/v4/testreporter"
-	"github.com/strangelove-ventures/interchaintest/v4/testutil"
+	"github.com/strangelove-ventures/pxtest/v4"
+	"github.com/strangelove-ventures/pxtest/v4/chain/cosmos"
+	"github.com/strangelove-ventures/pxtest/v4/chain/cosmos/wasm"
+	"github.com/strangelove-ventures/pxtest/v4/ibc"
+	"github.com/strangelove-ventures/pxtest/v4/testreporter"
+	"github.com/strangelove-ventures/pxtest/v4/testutil"
 	"github.com/stretchr/testify/require"
 
 	w "github.com/CosmWasm/wasmvm/types"
@@ -47,15 +47,15 @@ type SuiteChain struct {
 func NewSuite(t *testing.T) Suite {
 	ctx := context.Background()
 
-	// Interchaintest has a gas adjustment variable for both the
-	// ibc.ChainConfig and interchaintest.ChainSpec. It ignores
+	// pxtest has a gas adjustment variable for both the
+	// ibc.ChainConfig and pxtest.ChainSpec. It ignores
 	// the one set in the ibc.ChainConfig and uses the one in the
 	// spec.
 	gasAdjustment := 2.0
 
-	factory := interchaintest.NewBuiltinChainFactory(
+	factory := pxtest.NewBuiltinChainFactory(
 		zaptest.NewLogger(t),
-		[]*interchaintest.ChainSpec{
+		[]*pxtest.ChainSpec{
 			{
 				Name:          "juno",
 				ChainName:     "juno1",
@@ -87,26 +87,26 @@ func NewSuite(t *testing.T) Suite {
 	ibcA, ibcB := chains[0], chains[1]
 	cosmosA, cosmosB := ibcA.(*cosmos.CosmosChain), ibcB.(*cosmos.CosmosChain)
 
-	dockerClient, dockerNetwork := interchaintest.DockerSetup(t)
-	relayer := interchaintest.
+	dockerClient, dockerNetwork := pxtest.DockerSetup(t)
+	relayer := pxtest.
 		NewBuiltinRelayerFactory(
 			ibc.CosmosRly,
 			zaptest.NewLogger(t),
 		).
 		Build(t, dockerClient, dockerNetwork)
 
-	interchain := interchaintest.NewInterchain().
+	interchain := pxtest.NewInterchain().
 		AddChain(ibcA).
 		AddChain(ibcB).
 		AddRelayer(relayer, "cosmos-rly").
-		AddLink(interchaintest.InterchainLink{
+		AddLink(pxtest.InterchainLink{
 			Chain1:  ibcA,
 			Chain2:  ibcB,
 			Relayer: relayer,
 			Path:    PATH,
 		})
 	reporter := testreporter.NewNopReporter().RelayerExecReporter(t)
-	err = interchain.Build(ctx, reporter, interchaintest.InterchainBuildOptions{
+	err = interchain.Build(ctx, reporter, pxtest.InterchainBuildOptions{
 		TestName:         t.Name(),
 		Client:           dockerClient,
 		NetworkID:        dockerNetwork,
@@ -129,7 +129,7 @@ func NewSuite(t *testing.T) Suite {
 		}
 	})
 
-	users := interchaintest.GetAndFundTestUsers(
+	users := pxtest.GetAndFundTestUsers(
 		t,
 		ctx,
 		"default",

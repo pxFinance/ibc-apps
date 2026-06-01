@@ -5,12 +5,12 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/strangelove-ventures/interchaintest/v8"
-	"github.com/strangelove-ventures/interchaintest/v8/chain/cosmos"
-	"github.com/strangelove-ventures/interchaintest/v8/ibc"
-	"github.com/strangelove-ventures/interchaintest/v8/relayer"
-	"github.com/strangelove-ventures/interchaintest/v8/testreporter"
-	"github.com/strangelove-ventures/interchaintest/v8/testutil"
+	"github.com/strangelove-ventures/pxtest/v8"
+	"github.com/strangelove-ventures/pxtest/v8/chain/cosmos"
+	"github.com/strangelove-ventures/pxtest/v8/ibc"
+	"github.com/strangelove-ventures/pxtest/v8/relayer"
+	"github.com/strangelove-ventures/pxtest/v8/testreporter"
+	"github.com/strangelove-ventures/pxtest/v8/testutil"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap/zaptest"
 
@@ -43,7 +43,7 @@ func TestInterchainQueries(t *testing.T) {
 
 	t.Parallel()
 
-	client, network := interchaintest.DockerSetup(t)
+	client, network := pxtest.DockerSetup(t)
 
 	rep := testreporter.NewNopReporter()
 	eRep := rep.RelayerExecReporter(t)
@@ -71,7 +71,7 @@ func TestInterchainQueries(t *testing.T) {
 		UidGid:     "1025:1025",
 	}
 
-	cf := interchaintest.NewBuiltinChainFactory(zaptest.NewLogger(t), []*interchaintest.ChainSpec{
+	cf := pxtest.NewBuiltinChainFactory(zaptest.NewLogger(t), []*pxtest.ChainSpec{
 		{
 			ChainName:     "controller",
 			NumValidators: &numVals,
@@ -118,7 +118,7 @@ func TestInterchainQueries(t *testing.T) {
 
 	controllerChain, hostChain := chains[0], chains[1]
 
-	r := interchaintest.NewBuiltinRelayerFactory(
+	r := pxtest.NewBuiltinRelayerFactory(
 		ibc.CosmosRly,
 		zaptest.NewLogger(t),
 		relayer.DockerImage(&relayerImage),
@@ -128,11 +128,11 @@ func TestInterchainQueries(t *testing.T) {
 	const pathName = "host-controller"
 	const relayerName = "relayer"
 
-	ic := interchaintest.NewInterchain().
+	ic := pxtest.NewInterchain().
 		AddChain(controllerChain).
 		AddChain(hostChain).
 		AddRelayer(r, relayerName).
-		AddLink(interchaintest.InterchainLink{
+		AddLink(pxtest.InterchainLink{
 			Chain1:  controllerChain,
 			Chain2:  hostChain,
 			Relayer: r,
@@ -145,7 +145,7 @@ func TestInterchainQueries(t *testing.T) {
 			},
 		})
 
-	require.NoError(t, ic.Build(ctx, eRep, interchaintest.InterchainBuildOptions{
+	require.NoError(t, ic.Build(ctx, eRep, pxtest.InterchainBuildOptions{
 		TestName:  t.Name(),
 		Client:    client,
 		NetworkID: network,
@@ -158,7 +158,7 @@ func TestInterchainQueries(t *testing.T) {
 
 	// Fund user accounts, so we can query balances and make assertions.
 	const userFunds = int64(10_000_000_000)
-	users := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), userFunds, controllerChain, hostChain)
+	users := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), userFunds, controllerChain, hostChain)
 	controllerUser := users[0]
 	hostUser := users[1]
 

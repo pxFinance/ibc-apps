@@ -10,7 +10,7 @@ pub struct InstantiateMsg {
     /// The max gas allowed in a single block.
     pub block_max_gas: Uint64,
     /// The contract address length used by the chain. Defaults to 32. Some
-    /// chains use other lengths, such as Injective which uses 20.
+    /// chains use other lengths, such as PX which uses 20.
     pub contract_addr_len: Option<u8>,
 }
 

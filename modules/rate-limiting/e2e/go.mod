@@ -13,7 +13,7 @@ replace (
 
 require (
 	github.com/cosmos/cosmos-sdk v0.50.6
-	github.com/strangelove-ventures/interchaintest/v8 v8.3.0
+	github.com/strangelove-ventures/pxtest/v8 v8.3.0
 )
 
 require (

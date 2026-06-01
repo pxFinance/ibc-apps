@@ -9,10 +9,10 @@ import (
 	upgradetypes "cosmossdk.io/x/upgrade/types"
 	cosmosproto "github.com/cosmos/gogoproto/proto"
 	"github.com/docker/docker/client"
-	"github.com/strangelove-ventures/interchaintest/v8"
-	"github.com/strangelove-ventures/interchaintest/v8/chain/cosmos"
-	"github.com/strangelove-ventures/interchaintest/v8/ibc"
-	"github.com/strangelove-ventures/interchaintest/v8/testutil"
+	"github.com/strangelove-ventures/pxtest/v8"
+	"github.com/strangelove-ventures/pxtest/v8/chain/cosmos"
+	"github.com/strangelove-ventures/pxtest/v8/ibc"
+	"github.com/strangelove-ventures/pxtest/v8/testutil"
 	"github.com/stretchr/testify/require"
 )
 
@@ -83,16 +83,16 @@ func CosmosChainUpgradeTest(t *testing.T, chainName, upgradeRepo, upgradeDockerT
 	cfg.Images = []ibc.DockerImage{baseChain}
 
 	numVals, numNodes := 2, 0
-	chains := interchaintest.CreateChainWithConfig(t, numVals, numNodes, chainName, upgradeDockerTag, cfg)
+	chains := pxtest.CreateChainWithConfig(t, numVals, numNodes, chainName, upgradeDockerTag, cfg)
 	chain := chains[0].(*cosmos.CosmosChain)
 
-	ctx, ic, client, _ := interchaintest.BuildInitialChain(t, chains, false)
+	ctx, ic, client, _ := pxtest.BuildInitialChain(t, chains, false)
 	t.Cleanup(func() {
 		ic.Close()
 	})
 
 	const userFunds = int64(10_000_000_000)
-	users := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), userFunds, chain)
+	users := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), userFunds, chain)
 	chainUser := users[0]
 
 	// upgrade

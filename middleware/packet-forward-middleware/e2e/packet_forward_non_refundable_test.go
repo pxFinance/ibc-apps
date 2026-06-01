@@ -11,12 +11,12 @@ import (
 	"cosmossdk.io/math"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	transfertypes "github.com/cosmos/ibc-go/v8/modules/apps/transfer/types"
-	"github.com/strangelove-ventures/interchaintest/v8"
-	"github.com/strangelove-ventures/interchaintest/v8/chain/cosmos"
-	"github.com/strangelove-ventures/interchaintest/v8/ibc"
-	"github.com/strangelove-ventures/interchaintest/v8/relayer"
-	"github.com/strangelove-ventures/interchaintest/v8/testreporter"
-	"github.com/strangelove-ventures/interchaintest/v8/testutil"
+	"github.com/strangelove-ventures/pxtest/v8"
+	"github.com/strangelove-ventures/pxtest/v8/chain/cosmos"
+	"github.com/strangelove-ventures/pxtest/v8/ibc"
+	"github.com/strangelove-ventures/pxtest/v8/relayer"
+	"github.com/strangelove-ventures/pxtest/v8/testreporter"
+	"github.com/strangelove-ventures/pxtest/v8/testutil"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap/zaptest"
 	"golang.org/x/sync/errgroup"
@@ -55,7 +55,7 @@ func TestNonRefundable(t *testing.T) {
 
 	var (
 		ctx                          = context.Background()
-		client, network              = interchaintest.DockerSetup(t)
+		client, network              = pxtest.DockerSetup(t)
 		rep                          = testreporter.NewNopReporter()
 		eRep                         = rep.RelayerExecReporter(t)
 		chainIdA, chainIdB, chainIdC = "chain-1", "chain-2", "chain-3"
@@ -76,7 +76,7 @@ func TestNonRefundable(t *testing.T) {
 	baseCfg.ChainID = chainIdC
 	configC := baseCfg
 
-	cf := interchaintest.NewBuiltinChainFactory(zaptest.NewLogger(t), []*interchaintest.ChainSpec{
+	cf := pxtest.NewBuiltinChainFactory(zaptest.NewLogger(t), []*pxtest.ChainSpec{
 		{Name: "pfm", ChainConfig: configA, NumFullNodes: &fullNodes, NumValidators: &vals},
 		{Name: "pfm", ChainConfig: configB, NumFullNodes: &fullNodes, NumValidators: &vals},
 		{Name: "pfm", ChainConfig: configC, NumFullNodes: &fullNodes, NumValidators: &vals},
@@ -87,7 +87,7 @@ func TestNonRefundable(t *testing.T) {
 
 	chainA, chainB, chainC := chains[0].(*cosmos.CosmosChain), chains[1].(*cosmos.CosmosChain), chains[2].(*cosmos.CosmosChain)
 
-	r := interchaintest.NewBuiltinRelayerFactory(
+	r := pxtest.NewBuiltinRelayerFactory(
 		ibc.CosmosRly,
 		zaptest.NewLogger(t),
 		relayer.DockerImage(&DefaultRelayer),
@@ -97,25 +97,25 @@ func TestNonRefundable(t *testing.T) {
 	const pathAB = "ab"
 	const pathBC = "bc"
 
-	ic := interchaintest.NewInterchain().
+	ic := pxtest.NewInterchain().
 		AddChain(chainA).
 		AddChain(chainB).
 		AddChain(chainC).
 		AddRelayer(r, "relayer").
-		AddLink(interchaintest.InterchainLink{
+		AddLink(pxtest.InterchainLink{
 			Chain1:  chainA,
 			Chain2:  chainB,
 			Relayer: r,
 			Path:    pathAB,
 		}).
-		AddLink(interchaintest.InterchainLink{
+		AddLink(pxtest.InterchainLink{
 			Chain1:  chainB,
 			Chain2:  chainC,
 			Relayer: r,
 			Path:    pathBC,
 		})
 
-	require.NoError(t, ic.Build(ctx, eRep, interchaintest.InterchainBuildOptions{
+	require.NoError(t, ic.Build(ctx, eRep, pxtest.InterchainBuildOptions{
 		TestName:  t.Name(),
 		Client:    client,
 		NetworkID: network,
@@ -128,14 +128,14 @@ func TestNonRefundable(t *testing.T) {
 
 	initBal := math.NewInt(10_000_000_000)
 
-	users1 := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
-	users2 := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
-	users3 := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
-	users4 := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
-	users5 := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
-	users6 := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
-	users7 := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
-	users8 := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
+	users1 := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
+	users2 := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
+	users3 := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
+	users4 := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
+	users5 := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
+	users6 := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
+	users7 := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
+	users8 := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainC)
 	usersA := []ibc.Wallet{users1[0], users2[0], users3[0], users4[0], users5[0], users6[0], users7[0], users8[0]}
 	usersC := []ibc.Wallet{users1[1], users2[1], users3[1], users4[1], users5[1], users6[1], users7[1], users8[1]}
 

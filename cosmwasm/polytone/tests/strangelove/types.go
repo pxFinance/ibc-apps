@@ -6,7 +6,7 @@ import (
 
 // these types are copied from ../simtests/contract.go. you'll need to
 // manually update each one when you make a change. the reason is that
-// (1) wasmd ibctesting and interchaintest use different sdk versions
+// (1) wasmd ibctesting and pxtest use different sdk versions
 // so they need their own go.mod, (2) i don't know how to use go local
 // imports and think it would take more work to learn than to copy
 // these files every once and a while.

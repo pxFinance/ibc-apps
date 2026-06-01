@@ -49,7 +49,7 @@ require (
 	github.com/CosmWasm/wasmvm/v2 v2.1.4 // indirect
 	github.com/DataDog/datadog-go v3.2.0+incompatible // indirect
 	github.com/DataDog/zstd v1.5.6 // indirect
-	github.com/InjectiveLabs/metrics/v2 v2.0.0-beta.8 // indirect
+	github.com/pxFinance/metrics/v2 v2.0.0 // indirect
 	github.com/aws/aws-sdk-go v1.44.327 // indirect
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/bgentry/go-netrc v0.0.0-20140422174119-9fd32a8b3d3d // indirect
@@ -217,25 +217,25 @@ require (
 )
 
 replace (
-	cosmossdk.io/api => github.com/InjectiveLabs/cosmos-sdk/api v0.50.14-inj.9
-	cosmossdk.io/client/v2 => github.com/InjectiveLabs/cosmos-sdk/client/v2 v2.0.0-v0.50.14-inj.9
-	cosmossdk.io/core => github.com/InjectiveLabs/cosmos-sdk/core v0.50.14-inj.9
-	cosmossdk.io/store => github.com/InjectiveLabs/cosmos-sdk/store v0.50.14-inj.9
-	cosmossdk.io/x/circuit => github.com/InjectiveLabs/cosmos-sdk/x/circuit v0.50.14-inj.9
-	cosmossdk.io/x/evidence => github.com/InjectiveLabs/cosmos-sdk/x/evidence v0.50.14-inj.9
-	cosmossdk.io/x/feegrant => github.com/InjectiveLabs/cosmos-sdk/x/feegrant v0.50.14-inj.9
-	cosmossdk.io/x/nft => github.com/InjectiveLabs/cosmos-sdk/x/nft v0.50.14-inj.9
-	cosmossdk.io/x/tx => github.com/InjectiveLabs/cosmos-sdk/x/tx v0.50.14-inj.9
-	cosmossdk.io/x/upgrade => github.com/InjectiveLabs/cosmos-sdk/x/upgrade v0.50.14-inj.9
+	cosmossdk.io/api => ../cosmos-sdk/api
+	cosmossdk.io/client/v2 => github.com/pxFinance/cosmos-sdk/client/v2 v0.1.0
+	cosmossdk.io/core => ../cosmos-sdk/core
+	cosmossdk.io/store => ../cosmos-sdk/store
+	cosmossdk.io/x/circuit => ../cosmos-sdk/x/circuit
+	cosmossdk.io/x/evidence => ../cosmos-sdk/x/evidence
+	cosmossdk.io/x/feegrant => ../cosmos-sdk/x/feegrant
+	cosmossdk.io/x/nft => ../cosmos-sdk/x/nft
+	cosmossdk.io/x/tx => ../cosmos-sdk/x/tx
+	cosmossdk.io/x/upgrade => ../cosmos-sdk/x/upgrade
 
-	github.com/CosmWasm/wasmd => github.com/InjectiveLabs/wasmd v0.53.3-inj.3
+	github.com/CosmWasm/wasmd => github.com/pxFinance/wasmd v0.1.0
 
 	// Use CometBFT v1.0.1 with Mempool lanes and DOG
-	github.com/cometbft/cometbft => github.com/InjectiveLabs/cometbft v1.0.1-inj.7
-	github.com/cometbft/cometbft/api => github.com/injectivelabs/cometbft/api v1.0.0-inj.3
-	github.com/cosmos/cosmos-sdk => github.com/InjectiveLabs/cosmos-sdk v0.50.14-inj.9
+	github.com/cometbft/cometbft => ../cometbft
+	github.com/cometbft/cometbft/api => ../cometbft/api
+	github.com/cosmos/cosmos-sdk => ../cosmos-sdk
 
-	github.com/cosmos/ibc-go/modules/apps/callbacks => github.com/InjectiveLabs/ibc-go/modules/apps/callbacks v0.2.0-inj.4
-	github.com/cosmos/ibc-go/modules/capability => github.com/InjectiveLabs/ibc-go/modules/capability v1.0.0-inj.4
-	github.com/cosmos/ibc-go/v8 => github.com/InjectiveLabs/ibc-go/v8 v8.7.0-inj.4
+	github.com/cosmos/ibc-go/modules/apps/callbacks => ../ibc-go/modules/apps/callbacks
+	github.com/cosmos/ibc-go/modules/capability => ../ibc-go/modules/capability
+	github.com/cosmos/ibc-go/v8 => ../ibc-go
 )

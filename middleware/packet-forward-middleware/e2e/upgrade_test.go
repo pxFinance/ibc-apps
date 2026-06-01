@@ -12,12 +12,12 @@ import (
 	cosmosproto "github.com/cosmos/gogoproto/proto"
 	transfertypes "github.com/cosmos/ibc-go/v8/modules/apps/transfer/types"
 	"github.com/docker/docker/client"
-	"github.com/strangelove-ventures/interchaintest/v8"
-	"github.com/strangelove-ventures/interchaintest/v8/chain/cosmos"
-	"github.com/strangelove-ventures/interchaintest/v8/ibc"
-	"github.com/strangelove-ventures/interchaintest/v8/relayer"
-	"github.com/strangelove-ventures/interchaintest/v8/testreporter"
-	"github.com/strangelove-ventures/interchaintest/v8/testutil"
+	"github.com/strangelove-ventures/pxtest/v8"
+	"github.com/strangelove-ventures/pxtest/v8/chain/cosmos"
+	"github.com/strangelove-ventures/pxtest/v8/ibc"
+	"github.com/strangelove-ventures/pxtest/v8/relayer"
+	"github.com/strangelove-ventures/pxtest/v8/testreporter"
+	"github.com/strangelove-ventures/pxtest/v8/testutil"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap/zaptest"
 	"google.golang.org/grpc"
@@ -77,7 +77,7 @@ func CosmosChainUpgradeTest(t *testing.T, chainName, upgradeRepo, upgradeDockerT
 
 	var (
 		ctx                                    = context.Background()
-		client, network                        = interchaintest.DockerSetup(t)
+		client, network                        = pxtest.DockerSetup(t)
 		rep                                    = testreporter.NewNopReporter()
 		eRep                                   = rep.RelayerExecReporter(t)
 		chainIdA, chainIdB, chainIdC, chainIdD = "chain-1", "chain-2", "chain-3", "chain-4"
@@ -102,7 +102,7 @@ func CosmosChainUpgradeTest(t *testing.T, chainName, upgradeRepo, upgradeDockerT
 	numValsPrimary, numNodes := 2, 0
 	numVals := 1
 
-	cf := interchaintest.NewBuiltinChainFactory(zaptest.NewLogger(t), []*interchaintest.ChainSpec{
+	cf := pxtest.NewBuiltinChainFactory(zaptest.NewLogger(t), []*pxtest.ChainSpec{
 		{Name: "pfm", ChainConfig: cfgA, NumFullNodes: &numNodes, NumValidators: &numVals},
 		{Name: "pfm", ChainConfig: cfgB, NumFullNodes: &numNodes, NumValidators: &numValsPrimary},
 		{Name: "pfm", ChainConfig: cfgC, NumFullNodes: &numNodes, NumValidators: &numVals},
@@ -114,7 +114,7 @@ func CosmosChainUpgradeTest(t *testing.T, chainName, upgradeRepo, upgradeDockerT
 
 	chainA, chainB, chainC, chainD := chains[0].(*cosmos.CosmosChain), chains[1].(*cosmos.CosmosChain), chains[2].(*cosmos.CosmosChain), chains[3].(*cosmos.CosmosChain)
 
-	r := interchaintest.NewBuiltinRelayerFactory(
+	r := pxtest.NewBuiltinRelayerFactory(
 		ibc.CosmosRly,
 		zaptest.NewLogger(t),
 		relayer.DockerImage(&DefaultRelayer),
@@ -125,36 +125,36 @@ func CosmosChainUpgradeTest(t *testing.T, chainName, upgradeRepo, upgradeDockerT
 	const pathBC = "bc"
 	const pathCD = "cd"
 
-	ic := interchaintest.NewInterchain().
+	ic := pxtest.NewInterchain().
 		AddChain(chainA).
 		AddChain(chainB).
 		AddChain(chainC).
 		AddChain(chainD).
 		AddRelayer(r, "relayer").
-		AddLink(interchaintest.InterchainLink{
+		AddLink(pxtest.InterchainLink{
 			Chain1:  chainA,
 			Chain2:  chainB,
 			Relayer: r,
 			Path:    pathAB,
 		}).
-		AddLink(interchaintest.InterchainLink{
+		AddLink(pxtest.InterchainLink{
 			Chain1:  chainB,
 			Chain2:  chainC,
 			Relayer: r,
 			Path:    pathBC,
 		}).
-		AddLink(interchaintest.InterchainLink{
+		AddLink(pxtest.InterchainLink{
 			Chain1:  chainC,
 			Chain2:  chainD,
 			Relayer: r,
 			Path:    pathCD,
 		})
 
-	require.NoError(t, ic.Build(ctx, eRep, interchaintest.InterchainBuildOptions{
+	require.NoError(t, ic.Build(ctx, eRep, pxtest.InterchainBuildOptions{
 		TestName:          t.Name(),
 		Client:            client,
 		NetworkID:         network,
-		BlockDatabaseFile: interchaintest.DefaultBlockDatabaseFilepath(),
+		BlockDatabaseFile: pxtest.DefaultBlockDatabaseFilepath(),
 
 		SkipPathCreation: false,
 	}))
@@ -163,7 +163,7 @@ func CosmosChainUpgradeTest(t *testing.T, chainName, upgradeRepo, upgradeDockerT
 	})
 
 	initBal := math.NewInt(10_000_000_000)
-	users := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainB, chainC, chainD)
+	users := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainB, chainC, chainD)
 
 	// -------------------------------------------------------------------------
 	// IBC setup

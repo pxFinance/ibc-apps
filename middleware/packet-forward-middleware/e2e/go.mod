@@ -9,8 +9,8 @@ require (
 	github.com/cosmos/gogoproto v1.7.0
 	github.com/cosmos/ibc-go/v8 v8.7.0
 	github.com/docker/docker v24.0.7+incompatible
-	// https://github.com/strangelove-ventures/interchaintest/pull/933
-	github.com/strangelove-ventures/interchaintest/v8 v8.0.1-0.20240104215144-7c10b9dfa2ad
+	// https://github.com/strangelove-ventures/pxtest/pull/933
+	github.com/strangelove-ventures/pxtest/v8 v8.0.1-0.20240104215144-7c10b9dfa2ad
 	github.com/stretchr/testify v1.10.0
 	go.uber.org/zap v1.26.0
 	golang.org/x/sync v0.8.0

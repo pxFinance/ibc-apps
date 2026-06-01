@@ -18,7 +18,7 @@ All contributions should abide by the [Code of Conduct](./CODE_OF_CONDUCT.md)
 
 For issues, create a Github issue and include steps to reproduce, expected behavior, and the version affected.
 
-For features, every module should have [interchain-test](https://github.com/strangelove-ventures/interchaintest) coverage.
+For features, every module should have [interchain-test](https://github.com/strangelove-ventures/pxtest) coverage.
 
 For modules, ensure full test coverage and compatibility with the main branch.
 

@@ -9,12 +9,12 @@ import (
 	"cosmossdk.io/math"
 	transfertypes "github.com/cosmos/ibc-go/v8/modules/apps/transfer/types"
 	chantypes "github.com/cosmos/ibc-go/v8/modules/core/04-channel/types"
-	"github.com/strangelove-ventures/interchaintest/v8"
-	"github.com/strangelove-ventures/interchaintest/v8/chain/cosmos"
-	"github.com/strangelove-ventures/interchaintest/v8/ibc"
-	"github.com/strangelove-ventures/interchaintest/v8/relayer"
-	"github.com/strangelove-ventures/interchaintest/v8/testreporter"
-	"github.com/strangelove-ventures/interchaintest/v8/testutil"
+	"github.com/strangelove-ventures/pxtest/v8"
+	"github.com/strangelove-ventures/pxtest/v8/chain/cosmos"
+	"github.com/strangelove-ventures/pxtest/v8/ibc"
+	"github.com/strangelove-ventures/pxtest/v8/relayer"
+	"github.com/strangelove-ventures/pxtest/v8/testreporter"
+	"github.com/strangelove-ventures/pxtest/v8/testutil"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap/zaptest"
 )
@@ -35,7 +35,7 @@ func TestStorageLeak(t *testing.T) {
 
 	var (
 		ctx                          = context.Background()
-		client, network              = interchaintest.DockerSetup(t)
+		client, network              = pxtest.DockerSetup(t)
 		rep                          = testreporter.NewNopReporter()
 		eRep                         = rep.RelayerExecReporter(t)
 		chainIdA, chainIdB, chainIdC = "chain-a", "chain-b", "chain-c"
@@ -55,7 +55,7 @@ func TestStorageLeak(t *testing.T) {
 	baseCfg.ChainID = chainIdC
 	configC := baseCfg
 
-	cf := interchaintest.NewBuiltinChainFactory(zaptest.NewLogger(t), []*interchaintest.ChainSpec{
+	cf := pxtest.NewBuiltinChainFactory(zaptest.NewLogger(t), []*pxtest.ChainSpec{
 		{Name: "pfm", ChainConfig: configA, NumFullNodes: &fullNodes, NumValidators: &vals},
 		{Name: "pfm", ChainConfig: configB, NumFullNodes: &fullNodes, NumValidators: &vals},
 		{Name: "pfm", ChainConfig: configC, NumFullNodes: &fullNodes, NumValidators: &vals},
@@ -66,7 +66,7 @@ func TestStorageLeak(t *testing.T) {
 
 	chainA, chainB, chainC := chains[0].(*cosmos.CosmosChain), chains[1].(*cosmos.CosmosChain), chains[2].(*cosmos.CosmosChain)
 
-	r := interchaintest.NewBuiltinRelayerFactory(
+	r := pxtest.NewBuiltinRelayerFactory(
 		ibc.CosmosRly,
 		zaptest.NewLogger(t),
 		relayer.DockerImage(&DefaultRelayer),
@@ -76,25 +76,25 @@ func TestStorageLeak(t *testing.T) {
 	const pathAB = "ab"
 	const pathBC = "bc"
 
-	ic := interchaintest.NewInterchain().
+	ic := pxtest.NewInterchain().
 		AddChain(chainA).
 		AddChain(chainB).
 		AddChain(chainC).
 		AddRelayer(r, "relayer").
-		AddLink(interchaintest.InterchainLink{
+		AddLink(pxtest.InterchainLink{
 			Chain1:  chainA,
 			Chain2:  chainB,
 			Relayer: r,
 			Path:    pathAB,
 		}).
-		AddLink(interchaintest.InterchainLink{
+		AddLink(pxtest.InterchainLink{
 			Chain1:  chainB,
 			Chain2:  chainC,
 			Relayer: r,
 			Path:    pathBC,
 		})
 
-	require.NoError(t, ic.Build(ctx, eRep, interchaintest.InterchainBuildOptions{
+	require.NoError(t, ic.Build(ctx, eRep, pxtest.InterchainBuildOptions{
 		TestName:         t.Name(),
 		Client:           client,
 		NetworkID:        network,
@@ -120,7 +120,7 @@ func TestStorageLeak(t *testing.T) {
 
 	// Fund user accounts with initial balances and get the transfer channel information between each set of chains
 	initBal := math.NewInt(10_000_000_000)
-	users := interchaintest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainB, chainC)
+	users := pxtest.GetAndFundTestUsers(t, ctx, t.Name(), initBal, chainA, chainB, chainC)
 
 	abChan, err := ibc.GetTransferChannel(ctx, r, eRep, chainIdA, chainIdB)
 	require.NoError(t, err)

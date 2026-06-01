@@ -4,7 +4,7 @@ go 1.26.2
 
 require (
 	github.com/CosmWasm/wasmvm v1.2.1
-	github.com/strangelove-ventures/interchaintest/v4 v4.0.0-20230301185707-668fe0ea8377
+	github.com/strangelove-ventures/pxtest/v4 v4.0.0-20230301185707-668fe0ea8377
 	github.com/stretchr/testify v1.8.2
 	go.uber.org/zap v1.23.0
 )
